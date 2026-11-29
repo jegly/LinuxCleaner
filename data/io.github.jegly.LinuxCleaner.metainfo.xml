@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.jegly.LinuxCleaner</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>LinuxCleaner</name>
+  <summary>Delete logs, caches and privacy traces</summary>
+  <developer id="io.github.jegly">
+    <name>jegly</name>
+  </developer>
+  <description>
+    <p>Deletes system logs, the systemd journal, crash reports, package caches, browser data, thumbnails, shell history and app caches. Also finds folders left behind by removed apps and has switches for GNOME privacy settings.</p>
+    <p>It has no network access. Root work is done by a small helper started through pkexec.</p>
+  </description>
+  <launchable type="desktop-id">io.github.jegly.LinuxCleaner.desktop</launchable>
+  <url type="homepage">https://github.com/jegly/LinuxCleaner</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-11-29"/>
+  </releases>
+</component>

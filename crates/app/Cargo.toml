@@ -1,0 +1,20 @@
+[package]
+name = "linuxcleaner"
+description = "Cleans logs, caches and privacy traces on Ubuntu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+linuxcleaner-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+rustix.workspace = true
+libc.workspace = true
+toml = "1"
+glob = "0.3"
+rusqlite = { version = "0.37", features = ["bundled"] }
+gtk = { package = "gtk4", version = "0.10", features = ["v4_16"] }
+adw = { package = "libadwaita", version = "0.8", features = ["v1_6"] }

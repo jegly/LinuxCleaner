@@ -1,0 +1,92 @@
+/* Catppuccin Mocha */
+:root {
+  --window-bg-color: #1e1e2e;
+  --window-fg-color: #cdd6f4;
+  --view-bg-color: #1e1e2e;
+  --view-fg-color: #cdd6f4;
+  --headerbar-bg-color: #181825;
+  --headerbar-fg-color: #cdd6f4;
+  --headerbar-backdrop-color: #181825;
+  --headerbar-shade-color: rgba(17, 17, 27, 0.6);
+  --sidebar-bg-color: #181825;
+  --sidebar-fg-color: #cdd6f4;
+  --sidebar-backdrop-color: #181825;
+  --sidebar-border-color: #313244;
+  --sidebar-shade-color: rgba(17, 17, 27, 0.6);
+  --card-bg-color: #181825;
+  --card-fg-color: #cdd6f4;
+  --card-shade-color: rgba(17, 17, 27, 0.6);
+  --dialog-bg-color: #1e1e2e;
+  --dialog-fg-color: #cdd6f4;
+  --popover-bg-color: #181825;
+  --popover-fg-color: #cdd6f4;
+  --thumbnail-bg-color: #181825;
+  --accent-bg-color: #89b4fa;
+  --accent-fg-color: #11111b;
+  --accent-color: #89b4fa;
+  --destructive-bg-color: #f38ba8;
+  --destructive-fg-color: #11111b;
+  --destructive-color: #f38ba8;
+  --success-bg-color: #a6e3a1;
+  --success-fg-color: #11111b;
+  --success-color: #a6e3a1;
+  --warning-bg-color: #f9e2af;
+  --warning-fg-color: #11111b;
+  --warning-color: #f9e2af;
+  --error-bg-color: #f38ba8;
+  --error-fg-color: #11111b;
+  --error-color: #f38ba8;
+  --border-color: #313244;
+}
+
+.boxed-list {
+  border: 1px solid #313244;
+  box-shadow: none;
+}
+
+.path-row .subtitle {
+  font-family: monospace;
+  font-size: 0.85em;
+  color: #9399b2;
+}
+
+.size {
+  font-feature-settings: "tnum";
+  color: #a6adc8;
+}
+
+.sidebar-heading {
+  color: #6c7086;
+  font-size: 0.85em;
+  padding: 10px 6px 4px 6px;
+}
+
+.bottom {
+  padding: 10px 14px;
+  background: #181825;
+  border-top: 1px solid #313244;
+}
+
+.bottom button.destructive-action {
+  background: #f38ba8;
+  color: #11111b;
+}
+
+.bottom button.destructive-action:hover {
+  background: #f5a3bb;
+}
+
+.bottom button.destructive-action:disabled {
+  background: #45475a;
+  color: #7f849c;
+}
+
+.bottom .total {
+  color: #9399b2;
+}
+
+textview.log, textview.log text {
+  background: #181825;
+  color: #cdd6f4;
+  font-family: monospace;
+}

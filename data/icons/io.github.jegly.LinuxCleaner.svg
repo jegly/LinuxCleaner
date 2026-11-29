@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#1e1e2e"/>
+      <stop offset="1" stop-color="#181825"/>
+    </linearGradient>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#cdd6f4" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <clipPath id="tile"><rect x="4" y="4" width="120" height="120" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect x="4" y="4" width="120" height="120" fill="url(#bg)"/>
+    <rect x="4" y="4" width="120" height="120" fill="url(#grid)"/>
+  </g>
+  <rect x="4.5" y="4.5" width="119" height="119" rx="25.5" fill="none" stroke="#45475a" stroke-width="1"/>
+  <g stroke="#6c7086" stroke-width="2" fill="none" stroke-linecap="square">
+    <path d="M18 28V18H28"/>
+    <path d="M100 18H110V28"/>
+    <path d="M18 100V110H28"/>
+    <path d="M100 110H110V100"/>
+  </g>
+  <g>
+    <rect x="26" y="32" width="14" height="14" rx="3" fill="#a6e3a1"/>
+    <rect x="43" y="32" width="14" height="14" rx="3" fill="#94e2d5"/>
+    <rect x="60" y="32" width="14" height="14" rx="3" fill="#89dceb"/>
+    <rect x="77" y="32" width="14" height="14" rx="3" fill="#89b4fa"/>
+
+    <rect x="26" y="49" width="14" height="14" rx="3" fill="#94e2d5"/>
+    <rect x="43" y="49" width="14" height="14" rx="3" fill="#89dceb"/>
+    <rect x="60" y="49" width="14" height="14" rx="3" fill="#89b4fa"/>
+    <rect x="79" y="51" width="10" height="10" rx="2.5" fill="#b4befe" fill-opacity="0.85"/>
+    <rect x="94" y="54" width="6" height="6" rx="1.5" fill="#cba6f7" fill-opacity="0.6"/>
+
+    <rect x="26" y="66" width="14" height="14" rx="3" fill="#89dceb"/>
+    <rect x="43" y="66" width="14" height="14" rx="3" fill="#89b4fa"/>
+    <rect x="62" y="68" width="10" height="10" rx="2.5" fill="#b4befe" fill-opacity="0.85"/>
+    <rect x="77" y="71" width="7" height="7" rx="2" fill="#cba6f7" fill-opacity="0.6"/>
+    <rect x="90" y="74" width="5" height="5" rx="1.5" fill="#f5c2e7" fill-opacity="0.4"/>
+
+    <rect x="26" y="83" width="14" height="14" rx="3" fill="#89b4fa"/>
+    <rect x="45" y="86" width="9" height="9" rx="2.5" fill="#b4befe" fill-opacity="0.8"/>
+    <rect x="60" y="89" width="6" height="6" rx="1.5" fill="#cba6f7" fill-opacity="0.55"/>
+    <rect x="72" y="92" width="4" height="4" rx="1" fill="#f5c2e7" fill-opacity="0.35"/>
+    <rect x="82" y="94" width="3" height="3" rx="1" fill="#fab387" fill-opacity="0.25"/>
+  </g>
+</svg>

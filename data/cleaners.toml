@@ -1,0 +1,374 @@
+# What LinuxCleaner cleans in your home folder.
+#
+# mode:
+#   contents         delete everything inside the folder, keep the folder
+#   delete           delete the file or folder
+#   truncate         empty the file, keep it
+#   firefox-history  remove history from places.sqlite, keep bookmarks
+#
+# A cleaner only shows up if at least one of its paths exists.
+# "running" lists process names that must not be running while cleaning.
+
+# Privacy traces
+
+[[cleaner]]
+id = "thumbnails"
+section = "privacy"
+name = "Thumbnails"
+detail = "~/.cache/thumbnails"
+default = true
+targets = [{ path = "~/.cache/thumbnails", mode = "contents" }]
+
+[[cleaner]]
+id = "recent-files"
+section = "privacy"
+name = "Recent files list"
+detail = "~/.local/share/recently-used.xbel"
+default = true
+targets = [{ path = "~/.local/share/recently-used.xbel", mode = "delete" }]
+
+[[cleaner]]
+id = "trash"
+section = "privacy"
+name = "Trash"
+detail = "~/.local/share/Trash"
+default = true
+targets = [
+  { path = "~/.local/share/Trash/files", mode = "contents" },
+  { path = "~/.local/share/Trash/info", mode = "contents" },
+  { path = "~/.local/share/Trash/expunged", mode = "contents" },
+]
+
+[[cleaner]]
+id = "shell-history"
+section = "privacy"
+name = "Shell history"
+detail = "~/.bash_history, ~/.zsh_history, fish"
+default = true
+targets = [
+  { path = "~/.bash_history", mode = "truncate" },
+  { path = "~/.zsh_history", mode = "truncate" },
+  { path = "~/.histfile", mode = "truncate" },
+  { path = "~/.local/share/fish/fish_history", mode = "truncate" },
+]
+
+[[cleaner]]
+id = "repl-history"
+section = "privacy"
+name = "Other command history"
+detail = "python, node, less, mysql, psql, sqlite, wget"
+default = true
+targets = [
+  { path = "~/.python_history", mode = "truncate" },
+  { path = "~/.local/state/python_history", mode = "truncate" },
+  { path = "~/.node_repl_history", mode = "truncate" },
+  { path = "~/.lesshst", mode = "delete" },
+  { path = "~/.mysql_history", mode = "truncate" },
+  { path = "~/.psql_history", mode = "truncate" },
+  { path = "~/.sqlite_history", mode = "truncate" },
+  { path = "~/.wget-hsts", mode = "delete" },
+]
+
+[[cleaner]]
+id = "gvfs-metadata"
+section = "privacy"
+name = "File manager metadata"
+detail = "~/.local/share/gvfs-metadata"
+default = true
+targets = [{ path = "~/.local/share/gvfs-metadata", mode = "contents" }]
+
+[[cleaner]]
+id = "app-usage"
+section = "privacy"
+name = "App usage history"
+detail = "~/.local/share/gnome-shell/application_state"
+default = true
+targets = [{ path = "~/.local/share/gnome-shell/application_state", mode = "delete" }]
+
+[[cleaner]]
+id = "session-errors"
+section = "privacy"
+name = "Session error logs"
+detail = "~/.xsession-errors, ~/.local/share/xorg"
+default = true
+targets = [
+  { path = "~/.xsession-errors", mode = "delete" },
+  { path = "~/.xsession-errors.old", mode = "delete" },
+  { path = "~/.local/share/xorg/*.log", mode = "delete" },
+  { path = "~/.local/share/xorg/*.log.old", mode = "delete" },
+]
+
+[[cleaner]]
+id = "clipboard"
+section = "privacy"
+name = "Clipboard history"
+detail = "GNOME Shell clipboard extensions"
+default = true
+targets = [
+  { path = "~/.cache/clipboard-indicator@tudmotu.com", mode = "contents" },
+  { path = "~/.local/share/gnome-shell/extensions/clipboard-history@alexsaveau.dev/database.log", mode = "delete" },
+  { path = "~/.cache/pano@elhan.io", mode = "contents" },
+]
+
+[[cleaner]]
+id = "home-crash"
+section = "crash"
+name = "Your crash reports"
+detail = "~/.cache/apport, ~/.local/share/apport"
+default = true
+targets = [
+  { path = "~/.cache/apport", mode = "contents" },
+  { path = "~/.local/share/apport", mode = "contents" },
+]
+
+# Firefox (deb, snap and flatpak)
+
+[[cleaner]]
+id = "firefox-cache"
+section = "browsers"
+name = "Firefox cache"
+detail = "~/.cache/mozilla/firefox"
+default = true
+running = ["firefox", "firefox-bin"]
+targets = [
+  { path = "~/.cache/mozilla/firefox", mode = "contents" },
+  { path = "~/snap/firefox/common/.cache/mozilla/firefox", mode = "contents" },
+  { path = "~/.var/app/org.mozilla.firefox/cache/mozilla/firefox", mode = "contents" },
+]
+
+[[cleaner]]
+id = "firefox-history"
+section = "browsers"
+name = "Firefox history"
+detail = "Visited pages and downloads. Bookmarks are kept."
+default = false
+running = ["firefox", "firefox-bin"]
+targets = [
+  { path = "~/.mozilla/firefox/*/places.sqlite", mode = "firefox-history" },
+  { path = "~/snap/firefox/common/.mozilla/firefox/*/places.sqlite", mode = "firefox-history" },
+  { path = "~/.var/app/org.mozilla.firefox/.mozilla/firefox/*/places.sqlite", mode = "firefox-history" },
+  { path = "~/.mozilla/firefox/*/favicons.sqlite", mode = "delete" },
+  { path = "~/snap/firefox/common/.mozilla/firefox/*/favicons.sqlite", mode = "delete" },
+  { path = "~/.var/app/org.mozilla.firefox/.mozilla/firefox/*/favicons.sqlite", mode = "delete" },
+]
+
+[[cleaner]]
+id = "firefox-cookies"
+section = "browsers"
+name = "Firefox cookies"
+detail = "Signs you out of websites"
+default = false
+running = ["firefox", "firefox-bin"]
+targets = [
+  { path = "~/.mozilla/firefox/*/cookies.sqlite*", mode = "delete" },
+  { path = "~/snap/firefox/common/.mozilla/firefox/*/cookies.sqlite*", mode = "delete" },
+  { path = "~/.var/app/org.mozilla.firefox/.mozilla/firefox/*/cookies.sqlite*", mode = "delete" },
+]
+
+[[cleaner]]
+id = "firefox-session"
+section = "browsers"
+name = "Firefox open tabs"
+detail = "Saved session and closed tabs"
+default = false
+running = ["firefox", "firefox-bin"]
+targets = [
+  { path = "~/.mozilla/firefox/*/sessionstore.jsonlz4", mode = "delete" },
+  { path = "~/.mozilla/firefox/*/sessionstore-backups", mode = "contents" },
+  { path = "~/snap/firefox/common/.mozilla/firefox/*/sessionstore.jsonlz4", mode = "delete" },
+  { path = "~/snap/firefox/common/.mozilla/firefox/*/sessionstore-backups", mode = "contents" },
+  { path = "~/.var/app/org.mozilla.firefox/.mozilla/firefox/*/sessionstore.jsonlz4", mode = "delete" },
+  { path = "~/.var/app/org.mozilla.firefox/.mozilla/firefox/*/sessionstore-backups", mode = "contents" },
+]
+
+[[cleaner]]
+id = "firefox-forms"
+section = "browsers"
+name = "Firefox form history"
+detail = "Text typed into search boxes and forms"
+default = false
+running = ["firefox", "firefox-bin"]
+targets = [
+  { path = "~/.mozilla/firefox/*/formhistory.sqlite", mode = "delete" },
+  { path = "~/snap/firefox/common/.mozilla/firefox/*/formhistory.sqlite", mode = "delete" },
+  { path = "~/.var/app/org.mozilla.firefox/.mozilla/firefox/*/formhistory.sqlite", mode = "delete" },
+]
+
+# Chromium based browsers. Each entry becomes cache, history, cookies and
+# open tabs cleaners. "config" holds the profiles, "cache" the disk cache.
+
+[[chromium]]
+id = "chrome"
+name = "Chrome"
+running = ["chrome"]
+config = ["~/.config/google-chrome"]
+cache = ["~/.cache/google-chrome"]
+
+[[chromium]]
+id = "chromium"
+name = "Chromium"
+running = ["chromium", "chromium-browse", "chrome"]
+config = ["~/.config/chromium", "~/snap/chromium/common/chromium"]
+cache = ["~/.cache/chromium", "~/snap/chromium/common/.cache/chromium"]
+
+[[chromium]]
+id = "brave"
+name = "Brave"
+running = ["brave"]
+config = ["~/.config/BraveSoftware/Brave-Browser"]
+cache = ["~/.cache/BraveSoftware/Brave-Browser"]
+
+[[chromium]]
+id = "edge"
+name = "Edge"
+running = ["msedge"]
+config = ["~/.config/microsoft-edge"]
+cache = ["~/.cache/microsoft-edge"]
+
+[[chromium]]
+id = "vivaldi"
+name = "Vivaldi"
+running = ["vivaldi-bin"]
+config = ["~/.config/vivaldi"]
+cache = ["~/.cache/vivaldi"]
+
+# App caches and logs
+
+[[cleaner]]
+id = "snap-caches"
+section = "apps"
+name = "Snap app caches"
+detail = "~/snap/*/common/.cache"
+default = true
+targets = [{ path = "~/snap/*/common/.cache", mode = "contents", exclude = ["~/snap/firefox", "~/snap/chromium"] }]
+
+[[cleaner]]
+id = "flatpak-caches"
+section = "apps"
+name = "Flatpak app caches"
+detail = "~/.var/app/*/cache"
+default = true
+targets = [{ path = "~/.var/app/*/cache", mode = "contents", exclude = ["~/.var/app/org.mozilla.firefox"] }]
+
+[[cleaner]]
+id = "vscode"
+section = "apps"
+name = "VS Code logs and cache"
+detail = "~/.config/Code"
+default = true
+running = ["code"]
+targets = [
+  { path = "~/.config/Code/logs", mode = "contents" },
+  { path = "~/.config/Code/Cache", mode = "contents" },
+  { path = "~/.config/Code/CachedData", mode = "contents" },
+  { path = "~/.config/Code/Code Cache", mode = "contents" },
+  { path = "~/.config/Code/GPUCache", mode = "contents" },
+]
+
+[[cleaner]]
+id = "discord"
+section = "apps"
+name = "Discord cache"
+detail = "~/.config/discord"
+default = true
+running = ["Discord", "discord"]
+targets = [
+  { path = "~/.config/discord/Cache", mode = "contents" },
+  { path = "~/.config/discord/Code Cache", mode = "contents" },
+  { path = "~/.config/discord/GPUCache", mode = "contents" },
+]
+
+[[cleaner]]
+id = "slack"
+section = "apps"
+name = "Slack logs and cache"
+detail = "~/.config/Slack"
+default = true
+running = ["slack"]
+targets = [
+  { path = "~/.config/Slack/logs", mode = "contents" },
+  { path = "~/.config/Slack/Cache", mode = "contents" },
+  { path = "~/.config/Slack/Code Cache", mode = "contents" },
+]
+
+[[cleaner]]
+id = "spotify"
+section = "apps"
+name = "Spotify cache"
+detail = "~/.cache/spotify"
+default = true
+running = ["spotify"]
+targets = [
+  { path = "~/.cache/spotify", mode = "contents" },
+  { path = "~/snap/spotify/common/.cache/spotify", mode = "contents" },
+]
+
+[[cleaner]]
+id = "steam-logs"
+section = "apps"
+name = "Steam logs"
+detail = "~/.local/share/Steam/logs"
+default = true
+targets = [
+  { path = "~/.local/share/Steam/logs", mode = "contents" },
+  { path = "~/.steam/steam/logs", mode = "contents" },
+]
+
+[[cleaner]]
+id = "thunderbird-cache"
+section = "apps"
+name = "Thunderbird cache"
+detail = "~/.cache/thunderbird"
+default = true
+running = ["thunderbird"]
+targets = [
+  { path = "~/.cache/thunderbird", mode = "contents" },
+  { path = "~/snap/thunderbird/common/.cache/thunderbird", mode = "contents" },
+]
+
+[[cleaner]]
+id = "media-caches"
+section = "apps"
+name = "VLC, GIMP and mpv caches"
+detail = "~/.cache/vlc, ~/.cache/gimp, mpv watch later"
+default = true
+targets = [
+  { path = "~/.cache/vlc", mode = "contents" },
+  { path = "~/.cache/gimp", mode = "contents" },
+  { path = "~/.local/state/mpv/watch_later", mode = "contents" },
+  { path = "~/.config/mpv/watch_later", mode = "contents" },
+]
+
+[[cleaner]]
+id = "shader-cache"
+section = "apps"
+name = "GPU shader caches"
+detail = "~/.cache/mesa_shader_cache, ~/.cache/nvidia"
+default = true
+targets = [
+  { path = "~/.cache/mesa_shader_cache", mode = "contents" },
+  { path = "~/.cache/mesa_shader_cache_db", mode = "contents" },
+  { path = "~/.cache/nvidia", mode = "contents" },
+]
+
+[[cleaner]]
+id = "dev-caches"
+section = "apps"
+name = "Developer caches"
+detail = "pip, npm, yarn, cargo, go"
+default = false
+targets = [
+  { path = "~/.cache/pip", mode = "contents" },
+  { path = "~/.npm/_cacache", mode = "contents" },
+  { path = "~/.cache/yarn", mode = "contents" },
+  { path = "~/.cargo/registry/cache", mode = "contents" },
+  { path = "~/.cache/go-build", mode = "contents" },
+]
+
+[[cleaner]]
+id = "all-cache"
+section = "apps"
+name = "All of ~/.cache"
+detail = "~/.cache"
+default = false
+targets = [{ path = "~/.cache", mode = "contents" }]

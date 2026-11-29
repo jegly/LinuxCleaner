@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=LinuxCleaner
+Comment=Delete logs, caches and privacy traces
+Exec=linuxcleaner
+Icon=io.github.jegly.LinuxCleaner
+Terminal=false
+Categories=GTK;GNOME;System;Utility;
+Keywords=clean;logs;cache;privacy;journal;thumbnails;history;
+StartupNotify=true

@@ -1,0 +1,10 @@
+/target
+/dist
+*.deb
+
+# Local tooling notes, never committed
+CLAUDE.md
+CLAUDE.local.md
+PROJECT.md
+NOTES.md
+.claude/
