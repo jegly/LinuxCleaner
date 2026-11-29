@@ -6,8 +6,6 @@
 
 Deletes logs, caches and privacy traces on Ubuntu. Rust, GTK4 and libadwaita.
 
-BleachBit and Stacer haven't kept up, so this is a small replacement that does the job and nothing else.
-
 ## What it cleans
 
 - System logs in `/var/log`: syslog, auth.log, kern.log, wtmp/btmp/lastlog, apt and dpkg, Xorg, ufw, CUPS, installer, and anything else that looks like a log
