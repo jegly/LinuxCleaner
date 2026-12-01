@@ -15,6 +15,6 @@ rustix.workspace = true
 libc.workspace = true
 toml = "1"
 glob = "0.3"
-rusqlite = { version = "0.37", features = ["bundled"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
 gtk = { package = "gtk4", version = "0.10", features = ["v4_16"] }
 adw = { package = "libadwaita", version = "0.8", features = ["v1_6"] }
